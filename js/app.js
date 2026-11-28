@@ -1,6 +1,5 @@
 import { tools, categories, iconMarkup } from './catalog.js';
 import { MAX_FILE_SIZE, isPdf, formatBytes } from './utils.js';
-import { openServerTool } from './tools/server-tools.js';
 const grid = document.querySelector('#tools-grid');
 const search = document.querySelector('#tool-search');
 const categoryFilters = document.querySelector('#category-filters');
@@ -58,7 +57,7 @@ function renderTools() {
     card.style.animationDelay = Math.min(index * 35, 210) + 'ms';
     card.innerHTML =
       '<div class="tool-card-top"><span class="tool-icon">' + iconMarkup(tool.icon) +
-      '</span><span class="tool-number">#' + String(tool.number).padStart(2, '0') + '</span><span class="tool-step">' + (tool.serverBacked ? 'SERVIDOR' : tool.available ? 'DISPONÍVEL' : 'ETAPA ' + tool.phase) + '</span></div>' +
+      '</span><span class="tool-number">#' + String(tool.number).padStart(2, '0') + '</span><span class="tool-step">' + 'NO NAVEGADOR' + '</span></div>' +
       '<h3></h3><p></p><div class="tool-priority"></div><div class="tool-card-foot"><span></span><span aria-hidden="true">↗</span></div>';
     card.querySelector('h3').textContent = tool.name;
     card.querySelector('p').textContent = tool.description;
@@ -150,13 +149,6 @@ function renderTools() {
         fileInput.click();
       });
       foot.replaceChildren(launch);
-    } else if (tool.action === 'server') {
-      const launch = document.createElement('button');
-      launch.className = 'tool-launch';
-      launch.type = 'button';
-      launch.textContent = tool.actionLabel + ' ↗';
-      launch.addEventListener('click', () => openServerTool(tool));
-      foot.replaceChildren(launch);
     } else {
       foot.querySelector('span').textContent = tool.category;
       const unavailable = document.createElement('button');
@@ -168,9 +160,7 @@ function renderTools() {
     grid.append(card);
   });
   emptyState.hidden = visibleTools.length !== 0;
-  const browserCount = visibleTools.filter((tool) => tool.available && !tool.serverBacked).length;
-  const serverCount = visibleTools.filter((tool) => tool.serverBacked).length;
-  catalogSummary.textContent = visibleTools.length + ' de ' + tools.length + ' ferramentas · ' + browserCount + ' no navegador · ' + serverCount + ' no servidor';
+  catalogSummary.textContent = visibleTools.length + ' de ' + tools.length + ' ferramentas · todas processadas no navegador';
 }
 
 function openUtilityTool(id){

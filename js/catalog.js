@@ -146,12 +146,6 @@ const catalogGroups = [
   ]]
 ];
 
-const firstPhase = new Set([1, 2, 5, 11, 12, 13, 14, 15, 16, 36, 41, 42, 43, 44, 56, 68, 71, 81, 86, 96, 98]);
-const serverToolNumbers = new Set([
-  9, 10, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40,
-  45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 59, 60, 61, 62, 63, 64, 69, 70, 71, 73, 74, 75,
-  65, 72, 76, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 92, 93, 94, 95, 96, 97, 98, 99, 100
-]);
 const actions = {
   1: 'reader', 2: 'reader', 3: 'reader', 4: 'reader', 5: 'reader', 6: 'reader', 7: 'reader', 8: 'reader',
   11: 'merge', 12: 'split', 13: 'organize', 14: 'organize', 15: 'split', 16: 'rotate',
@@ -165,7 +159,6 @@ const ids = {
   78: 'photo-pdf', 91: 'extract-text'
 };
 const actionLabels = {
-  server: 'Abrir ferramenta',
   reader: 'Abrir no leitor',
   merge: 'Selecionar e unir',
   split: 'Dividir ou extrair páginas',
@@ -181,15 +174,14 @@ const actionLabels = {
   sign: 'Assinar visualmente'
 };
 
-export const categories = catalogGroups.map(([category]) => category);
 export const tools = [];
 
 let number = 0;
 for (const [category, icon, entries] of catalogGroups) {
   for (const [name, priority] of entries) {
     number += 1;
-    const phase = firstPhase.has(number) ? 1 : number <= 40 ? 2 : number <= 55 ? 3 : number <= 75 ? 4 : 5;
-    const action = actions[number] || (serverToolNumbers.has(number) ? 'server' : null);
+    const action = actions[number];
+    if (!action) continue;
     tools.push({
       id: ids[number] || 'tool-' + number,
       number,
@@ -205,14 +197,14 @@ for (const [category, icon, entries] of catalogGroups) {
                   : actions[number] === 'unlock' ? 'unlock'
                     : icon,
       priority,
-      phase,
-      available: Boolean(action),
-      serverBacked: action === 'server',
+      available: true,
       action,
       actionLabel: actionLabels[action] || ''
     });
   }
 }
+
+export const categories = [...new Set(tools.map((tool) => tool.category))];
 
 export function iconMarkup(name) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (icons[name] || icons.file) + '</svg>';
