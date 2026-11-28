@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090b0a" />
+    <meta
+      name="description"
+      content="PDF Toolbox: ferramentas para PDF com foco em privacidade e processamento local."
+    />
+    <title>PDF Toolbox — Ferramentas para PDF</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="PDF Toolbox, início">
+          <span class="brand-mark" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
+          <span>PDF<span class="brand-light">Toolbox</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Navegação principal">
+          <a class="nav-link active" href="#ferramentas">Ferramentas</a>
+          <a class="nav-link" href="#como-funciona">Como funciona</a>
+        </nav>
+        <a class="privacy-pill" href="#privacidade"
+          ><span class="status-dot"></span> Seus arquivos ficam no
+          dispositivo</a
+        >
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span> SEU ESPAÇO DE TRABALHO PDF
+            </div>
+            <h1 id="hero-title">
+              Tudo para seus PDFs.<br /><span>Em um só lugar.</span>
+            </h1>
+            <p>
+              Ferramentas simples para organizar, converter e cuidar dos seus
+              documentos — com privacidade desde o primeiro clique.
+            </p>
+            <a class="button button-primary hero-cta" href="#ferramentas"
+              >Explorar ferramentas <span aria-hidden="true">↗</span></a
+            >
+            <div class="hero-proof">
+              <span class="proof-icon" aria-hidden="true">✓</span> Processamento
+              local sempre que possível
+            </div>
+          </div>
+          <section class="upload-card" aria-labelledby="upload-title">
+            <div class="upload-card-head">
+              <div>
+                <span class="mini-label">COMECE POR AQUI</span>
+                <h2 id="upload-title">Abra um PDF</h2>
+              </div>
+              <span class="upload-icon" aria-hidden="true">↗</span>
+            </div>
+            <label class="dropzone" id="dropzone" for="pdf-input" tabindex="0">
+              <input
+                id="pdf-input"
+                type="file"
+                accept="application/pdf,.pdf"
+                multiple
+                hidden
+              />
+              <span class="upload-cloud" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7.5 18.5h9a4 4 0 0 0 .54-7.96A5.5 5.5 0 0 0 6.3 9.26 4.65 4.65 0 0 0 7.5 18.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="M12 15V9m0 0-2.5 2.5M12 9l2.5 2.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></span>
+              <strong>Arraste seu PDF para cá</strong>
+              <span class="dropzone-sub"
+                >ou <span>escolha um arquivo</span> no dispositivo</span
+              >
+              <span class="file-limit">PDF · até 50 MB por arquivo</span>
+            </label>
+            <div
+              class="file-feedback"
+              id="file-feedback"
+              aria-live="polite"
+            ></div>
+            <div class="upload-foot">
+              <span class="lock-icon" aria-hidden="true">⌑</span> O leitor funciona no navegador. Ferramentas com selo “Servidor” enviam o arquivo a este site para processamento.
+            </div>
+          </section>
+          <div class="hero-decoration decoration-one"></div>
+          <div class="hero-decoration decoration-two"></div>
+        </section>
+
+        <section
+          class="tools-section"
+          id="ferramentas"
+          aria-labelledby="tools-title"
+        >
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-line"></span> FERRAMENTAS
+              </div>
+              <h2 id="tools-title">O que você precisa fazer?</h2>
+            </div>
+            <label class="search-box"
+              ><span aria-hidden="true">⌕</span
+              ><input
+                id="tool-search"
+                type="search"
+                placeholder="Buscar ferramenta..."
+                autocomplete="off"
+              /><kbd>/</kbd></label
+            >
+          </div>
+          <div
+            class="category-bar"
+            role="group"
+            aria-label="Filtrar por categoria"
+            id="category-filters"
+          ></div>
+          <p class="catalog-summary" id="catalog-summary" aria-live="polite"></p>
+          <div class="tools-grid" id="tools-grid" aria-live="polite"></div>
+          <p class="empty-state" id="empty-state" hidden>
+            Nenhuma ferramenta encontrada. Tente outra busca.
+          </p>
+        </section>
+
+        <section class="feature-strip" id="como-funciona">
+          <div class="feature-symbol" aria-hidden="true"><span>✳</span></div>
+          <div>
+            <span class="mini-label">PRIVACIDADE POR PADRÃO</span>
+            <h2>Seus documentos são seus.</h2>
+            <p>
+              Ferramentas sem selo “Servidor” processam no navegador. As demais enviam o arquivo ao servidor deste site e não guardam o arquivo de entrada depois que a resposta é gerada.
+            </p>
+          </div>
+          <a href="#privacidade" class="text-link"
+            >Saiba mais <span aria-hidden="true">↗</span></a
+          >
+        </section>
+      </main>
+
+      <section
+        class="reader-app"
+        id="reader-view"
+        hidden
+        aria-label="Leitor de PDF"
+      >
+        <header class="reader-toolbar">
+          <div class="reader-file-block">
+            <button
+              class="reader-back"
+              id="reader-back"
+              type="button"
+              aria-label="Voltar ao painel"
+            >
+              ← <span>Painel</span>
+            </button>
+            <span class="reader-file-type" aria-hidden="true">PDF</span>
+            <div class="reader-file-meta">
+              <strong id="reader-file-name">Documento</strong
+              ><span id="reader-file-size"></span>
+            </div>
+          </div>
+          <div class="reader-toolbar-actions">
+            <button
+              class="reader-icon-button"
+              id="reader-search-toggle"
+              type="button"
+              title="Pesquisar no documento"
+              aria-label="Pesquisar no documento"
+            >
+              ⌕
+            </button>
+            <button
+              class="reader-icon-button"
+              id="reader-theme"
+              type="button"
+              title="Alternar tema"
+              aria-label="Alternar tema claro e escuro"
+              aria-pressed="false"
+            >
+              ◐
+            </button>
+            <button
+              class="reader-action-button"
+              id="reader-print"
+              type="button"
+            >
+              <span aria-hidden="true">▣</span> Imprimir
+            </button>
+            <button
+              class="reader-action-button"
+              id="reader-download"
+              type="button"
+            >
+              <span aria-hidden="true">↓</span> Baixar original
+            </button>
+            <button
+              class="reader-icon-button"
+              id="reader-fullscreen"
+              type="button"
+              title="Tela cheia"
+              aria-label="Alternar tela cheia"
+            >
+              ⛶
+            </button>
+          </div>
+          <div class="reader-search-popover" id="reader-search-popover" hidden>
+            <input
+              id="reader-search-input"
+              type="search"
+              placeholder="Buscar neste documento"
+              aria-label="Buscar neste documento"
+            />
+            <span class="reader-search-count" id="reader-search-count"
+              >0 resultados</span
+            >
+            <button
+              id="reader-search-prev"
+              type="button"
+              aria-label="Resultado anterior"
+            >
+              ↑
+            </button>
+            <button
+              id="reader-search-next"
+              type="button"
+              aria-label="Próximo resultado"
+            >
+              ↓
+            </button>
+            <button
+              id="reader-search-close"
+              type="button"
+              aria-label="Fechar pesquisa"
+            >
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="reader-layout">
+          <aside
+            class="reader-sidebar"
+            id="reader-sidebar"
+            aria-label="Miniaturas das páginas"
+          >
+            <div class="reader-sidebar-heading">
+              <div>
+                <strong>Páginas</strong><span id="thumbnail-count"></span>
+              </div>
+              <button
+                id="reader-sidebar-close"
+                type="button"
+                aria-label="Ocultar miniaturas"
+              >
+                ×
+              </button>
+            </div>
+            <div class="reader-thumbnails" id="reader-thumbnails"></div>
+          </aside>
+          <section class="reader-main" aria-label="Visualização do documento">
+            <div class="reader-controls">
+              <button
+                class="reader-control-icon"
+                id="reader-sidebar-toggle"
+                type="button"
+                aria-label="Mostrar miniaturas"
+                title="Miniaturas"
+              >
+                ☷
+              </button>
+              <div class="reader-control-group page-control">
+                <button
+                  id="reader-prev"
+                  type="button"
+                  aria-label="Página anterior"
+                  title="Página anterior"
+                >
+                  ‹
+                </button>
+                <label
+                  ><input
+                    id="reader-page-current"
+                    type="number"
+                    min="1"
+                    value="1"
+                    aria-label="Página atual"
+                  /><span>/ <b id="reader-page-total">—</b></span></label
+                >
+                <button
+                  id="reader-next"
+                  type="button"
+                  aria-label="Próxima página"
+                  title="Próxima página"
+                >
+                  ›
+                </button>
+              </div>
+              <span class="reader-control-divider"></span>
+              <div class="reader-control-group zoom-control">
+                <button
+                  id="reader-zoom-out"
+                  type="button"
+                  aria-label="Diminuir zoom"
+                  title="Diminuir zoom"
+                >
+                  −
+                </button>
+                <span id="reader-zoom-label">100%</span>
+                <button
+                  id="reader-zoom-in"
+                  type="button"
+                  aria-label="Aumentar zoom"
+                  title="Aumentar zoom"
+                >
+                  +
+                </button>
+              </div>
+              <span class="reader-control-divider"></span>
+              <button
+                class="reader-text-control"
+                id="reader-fit-width"
+                type="button"
+              >
+                Ajustar largura
+              </button>
+              <button
+                class="reader-text-control"
+                id="reader-fit-page"
+                type="button"
+              >
+                Ajustar página
+              </button>
+              <button
+                class="reader-control-icon rotate-button"
+                id="reader-rotate"
+                type="button"
+                aria-label="Girar visualização"
+                title="Girar 90 graus"
+              >
+                ↻
+              </button>
+            </div>
+            <div
+              class="reader-status"
+              id="reader-status"
+              role="status"
+              aria-live="polite"
+            ></div>
+            <div class="reader-scroll" id="reader-scroll">
+              <div class="reader-page-wrap" id="reader-page-wrap">
+                <canvas id="reader-canvas" aria-label="Página do PDF"></canvas>
+                <div
+                  class="reader-search-highlights"
+                  id="reader-search-highlights"
+                  aria-hidden="true"
+                ></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <footer class="footer" id="privacidade">
+        <a class="brand footer-brand" href="#"
+          ><span class="brand-mark" aria-hidden="true"
+            ><span></span><span></span><span></span></span
+          ><span>PDF<span class="brand-light">Toolbox</span></span></a
+        >
+        <p>Feito para deixar o trabalho com PDFs mais simples.</p>
+        <span class="footer-note"
+          ><span class="status-dot"></span> Sem cadastro. Ferramentas “Servidor” processam arquivos enviados a este site.</span
+        >
+        <span class="copyright">© 2026 PDF Toolbox</span>
+      </footer>
+    </div>
+  </body>
+</html>
