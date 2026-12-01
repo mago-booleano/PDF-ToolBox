@@ -1,6 +1,6 @@
 # PDF Toolbox
 
-Site estático com 25 ferramentas funcionais para PDFs. O processamento acontece no navegador; os arquivos não são enviados a um servidor. O projeto pode ser publicado no GitHub Pages sem manter o Flask ativo.
+Site estático de ferramentas para PDFs. O processamento das ferramentas disponíveis acontece no navegador; os arquivos não são enviados a um servidor. O projeto pode ser publicado no GitHub Pages sem manter o Flask ativo.
 
 ## Publicar no GitHub Pages
 
@@ -14,9 +14,11 @@ O arquivo `index.html` fica na raiz, então não é necessário um processo de b
 
 ## Ferramentas disponíveis
 
-Leitor e navegação de PDF, união, divisão, organização e rotação de páginas, marca-d'água, imagens para PDF, PDF para JPG/PNG/TXT, compressão estrutural, proteção com senha, remoção de senha conhecida e assinatura visual.
+O catálogo mostra 108 cartões: 100 com ação no navegador e oito claramente indisponíveis nesta versão. Inclui leitura e navegação; união, divisão, comparação, organização e extração de páginas; edição visual; conversões de PDF, imagens e arquivos Office; formulários; OCR; metadados e relatórios; SHA-256; QR Code; criação de documentos; e ferramentas textuais heurísticas para palavras-chave, resumos, flashcards e quizzes.
 
-Os PDFs são processados no dispositivo do usuário com JavaScript e bibliotecas carregadas do jsDelivr. A primeira utilização precisa de internet. PDFs protegidos exigem a senha atual; não há tentativa de descobrir senhas desconhecidas. A assinatura inserida é visual, não uma assinatura digital certificada.
+Os PDFs são processados no dispositivo do usuário com JavaScript e bibliotecas carregadas sob demanda do jsDelivr. A primeira utilização de cada biblioteca exige internet. OCR baixa os modelos de idioma no primeiro uso. Conversões de Office preservam texto, mas não tentam recriar layout complexo. PDF para CSV exporta linhas de texto extraível, não detecta tabelas com garantia. PDF para SVG e TIFF rasteriza as páginas. O resumo, o idioma, os flashcards e o quiz usam heurísticas locais, sem IA; confirme os resultados no documento original.
+
+Editar texto já existente, exportar PDF para PowerPoint, otimizar para web linearizado, PDF/A, validar assinaturas digitais, extrair imagens incorporadas, endireitar digitalizações e a versão para leitura móvel estão desativados nesta versão. A redação disponível reconstrói as páginas como imagens, elimina a camada de texto e reduz resolução; revise visualmente o resultado e use OCR antes se o conteúdo estiver apenas em uma imagem. Metadados removidos são os campos comuns, não uma certificação de sanitização completa. Marcações, carimbos, comentários e assinaturas são conteúdo visual; comentários e notas não são anotações interativas. PDFs protegidos exigem a senha atual; não há tentativa de descobrir senhas desconhecidas. A assinatura visual não é uma assinatura digital certificada.
 
 ## Arquivos legados do backend
 

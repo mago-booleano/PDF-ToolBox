@@ -22,7 +22,8 @@ const categoryDescriptions = {
   'Segurança e privacidade': 'Cuide do acesso, das assinaturas e dos dados dos PDFs.',
   'Criação de documentos': 'Crie documentos PDF a partir de conteúdo e modelos.',
   'Formulários, OCR e ferramentas avançadas': 'Preencha, analise e extraia informações de PDFs.',
-  'Extras e utilidades': 'Use ferramentas complementares para trabalhar com PDFs.'
+  'Extras e utilidades': 'Use ferramentas complementares para trabalhar com PDFs.',
+  'Análise e utilidades de documentos': 'Extraia informações e confira arquivos localmente.'
 };
 
 const catalogGroups = [
@@ -143,14 +144,42 @@ const catalogGroups = [
     ['Imprimir várias páginas por folha', 'Média'],
     ['Endireitar digitalizações', 'Média'],
     ['PDF para leitura otimizada em celular', 'Alta']
+  ]],
+  ['Análise e utilidades de documentos', 'file', [
+    ['Exportar PDF para JSON', 'Média'],
+    ['Gerar hash SHA-256', 'Alta'],
+    ['Verificar integridade de dois arquivos', 'Alta'],
+    ['Identificar idioma do PDF', 'Média'],
+    ['Extrair palavras-chave', 'Média'],
+    ['Resumir PDF por frequência de termos', 'Média'],
+    ['Criar flashcards do PDF', 'Média'],
+    ['Gerar quiz do PDF', 'Média']
   ]]
 ];
 
 const actions = {
   1: 'reader', 2: 'reader', 3: 'reader', 4: 'reader', 5: 'reader', 6: 'reader', 7: 'reader', 8: 'reader',
-  11: 'merge', 12: 'split', 13: 'organize', 14: 'organize', 15: 'split', 16: 'rotate',
+  9: 'document-tool', 11: 'merge', 12: 'split', 13: 'organize', 14: 'organize', 15: 'split', 16: 'rotate',
+  17: 'document-tool', 18: 'document-tool', 19: 'document-tool',
+  20: 'document-tool', 21: 'split', 22: 'document-tool', 23: 'document-tool', 24: 'document-tool', 25: 'document-tool',
+  26: 'unsupported', 27: 'local-edit', 28: 'local-edit', 29: 'local-edit', 30: 'local-edit', 31: 'local-edit',
+  32: 'local-edit', 33: 'local-edit', 34: 'local-edit', 35: 'local-edit',
   36: 'watermark', 41: 'images-pdf', 42: 'pdf-images', 43: 'pdf-images', 44: 'convert',
-  56: 'compress', 66: 'protect', 67: 'unlock', 68: 'sign', 78: 'images-pdf', 91: 'convert'
+  37: 'local-edit', 38: 'local-edit', 39: 'local-edit', 40: 'local-edit',
+  45: 'document-tool', 46: 'document-tool', 47: 'document-tool', 48: 'document-tool', 49: 'document-tool', 50: 'unsupported',
+  51: 'document-tool', 52: 'document-tool', 53: 'document-tool', 54: 'document-tool', 55: 'document-tool',
+  56: 'compress', 57: 'document-tool', 58: 'document-tool', 59: 'document-tool', 60: 'document-tool',
+  61: 'unsupported', 62: 'document-tool', 63: 'document-tool', 64: 'document-tool', 65: 'unsupported',
+  66: 'protect', 67: 'unlock', 68: 'sign', 69: 'document-tool', 70: 'document-tool', 71: 'document-tool',
+  72: 'unsupported', 73: 'document-tool', 74: 'document-tool', 75: 'document-tool', 76: 'document-tool', 77: 'document-tool',
+  86: 'document-tool', 87: 'document-tool', 88: 'document-tool',
+  89: 'document-tool', 90: 'document-tool',
+  78: 'images-pdf', 79: 'document-tool', 80: 'document-tool', 81: 'document-tool', 82: 'document-tool', 83: 'document-tool',
+  84: 'document-tool', 85: 'document-tool', 91: 'convert', 93: 'document-tool', 94: 'document-tool', 95: 'document-tool',
+  10: 'document-tool', 92: 'unsupported', 99: 'unsupported', 100: 'unsupported',
+  96: 'document-tool', 97: 'document-tool', 98: 'document-tool',
+  101: 'document-tool', 102: 'document-tool', 103: 'document-tool', 104: 'document-tool',
+  105: 'document-tool', 106: 'document-tool', 107: 'document-tool', 108: 'document-tool'
 };
 const ids = {
   1: 'reader', 11: 'merge', 12: 'split', 13: 'organize', 14: 'remove-pages', 15: 'extract-pages',
@@ -160,6 +189,9 @@ const ids = {
 };
 const actionLabels = {
   reader: 'Abrir no leitor',
+  'local-edit': 'Abrir ferramenta',
+  'document-tool': 'Abrir ferramenta',
+  unsupported: 'Indisponível neste navegador',
   merge: 'Selecionar e unir',
   split: 'Dividir ou extrair páginas',
   organize: 'Organizar páginas',
@@ -197,7 +229,7 @@ for (const [category, icon, entries] of catalogGroups) {
                   : actions[number] === 'unlock' ? 'unlock'
                     : icon,
       priority,
-      available: true,
+      available: actions[number] !== 'unsupported',
       action,
       actionLabel: actionLabels[action] || ''
     });
