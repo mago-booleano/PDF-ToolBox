@@ -824,8 +824,18 @@ input:focus-visible,
 
 body.reader-open .site-shell {
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+body.reader-open .reader-app {
+  min-height: 0;
+  flex: 1 1 auto;
 }
 
 body.reader-open .topbar,
@@ -1267,6 +1277,8 @@ body.reader-open main[hidden] {
   justify-content: center;
   padding: 24px;
   background: #090b0a;
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
 }
 
 .reader-page-wrap {

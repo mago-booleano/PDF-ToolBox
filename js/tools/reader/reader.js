@@ -39,6 +39,7 @@ let openRequestId = 0;
 let thumbnailObserver = null;
 let thumbnailsDocument = null;
 let indexedQuery = '';
+let pinchGesture = null;
 
 function setStatus(message, kind = '') {
   status.textContent = message;
@@ -64,10 +65,36 @@ function showHomeShell() {
 function getPageScale(page) {
   const viewport = page.getViewport({ scale: 1, rotation });
   if (fitMode === 'manual') return scale;
-  const width = Math.max(240, scrollArea.clientWidth - 64);
-  const height = Math.max(240, scrollArea.clientHeight - 44);
+  const width = Math.max(240, scrollArea.offsetWidth - 64);
+  const height = Math.max(240, scrollArea.offsetHeight - 44);
   if (fitMode === 'page') return Math.min(width / viewport.width, height / viewport.height);
   return width / viewport.width;
+}
+
+function captureScrollAnchor(clientX, clientY) {
+  const pageRect = pageCanvas.getBoundingClientRect();
+  const scrollRect = scrollArea.getBoundingClientRect();
+  if (!pageRect.width || !pageRect.height) return null;
+  const x = clientX ?? scrollRect.left + scrollArea.clientLeft + scrollArea.clientWidth / 2;
+  const y = clientY ?? scrollRect.top + scrollArea.clientTop + scrollArea.clientHeight / 2;
+  return {
+    pageX: Math.max(0, Math.min(1, (x - pageRect.left) / pageRect.width)),
+    pageY: Math.max(0, Math.min(1, (y - pageRect.top) / pageRect.height)),
+    screenX: x - scrollRect.left - scrollArea.clientLeft,
+    screenY: y - scrollRect.top - scrollArea.clientTop
+  };
+}
+
+function restoreScrollAnchor(anchor) {
+  if (!anchor) return;
+  const pageRect = pageCanvas.getBoundingClientRect();
+  const scrollRect = scrollArea.getBoundingClientRect();
+  scrollArea.scrollLeft = Math.max(0,
+    scrollArea.scrollLeft + pageRect.left - scrollRect.left - scrollArea.clientLeft +
+    anchor.pageX * pageRect.width - anchor.screenX);
+  scrollArea.scrollTop = Math.max(0,
+    scrollArea.scrollTop + pageRect.top - scrollRect.top - scrollArea.clientTop +
+    anchor.pageY * pageRect.height - anchor.screenY);
 }
 
 function updateControls() {
@@ -78,7 +105,7 @@ function updateControls() {
   document.querySelector('#reader-next').disabled = !pdfDocument || currentPage >= pdfDocument.numPages;
 }
 
-async function renderCurrentPage() {
+async function renderCurrentPage({ anchor = null, resetScroll = false } = {}) {
   if (!pdfDocument) return;
   const requestId = ++renderRequestId;
   if (renderTask) {
@@ -94,10 +121,12 @@ async function renderCurrentPage() {
   if (requestId !== renderRequestId || documentForRender !== pdfDocument || pageNumber !== currentPage) return;
   scale = Math.min(getPageScale(page), 4);
   const viewport = page.getViewport({ scale, rotation });
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
   const maxPixels = 16_000_000;
+  const maxDimension = 8192;
   const ratioLimit = Math.sqrt(maxPixels / (viewport.width * viewport.height));
-  const outputScale = Math.min(pixelRatio, ratioLimit, 1.5);
+  const dimensionLimit = maxDimension / Math.max(viewport.width, viewport.height);
+  const outputScale = Math.min(pixelRatio, ratioLimit, dimensionLimit);
   const context = pageCanvas.getContext('2d', { alpha: false });
   pageCanvas.width = Math.max(1, Math.floor(viewport.width * outputScale));
   pageCanvas.height = Math.max(1, Math.floor(viewport.height * outputScale));
@@ -121,11 +150,18 @@ async function renderCurrentPage() {
     if (renderTask === task) renderTask = null;
   }
   if (requestId !== renderRequestId || documentForRender !== pdfDocument || pageNumber !== currentPage) return;
+  pageWrap.style.transform = '';
+  pageWrap.style.transformOrigin = '';
+  pageWrap.style.willChange = '';
+  if (resetScroll) {
+    scrollArea.scrollTop = 0;
+    scrollArea.scrollLeft = 0;
+  } else {
+    restoreScrollAnchor(anchor);
+  }
   drawHighlights(pageNumber, viewport);
   updateControls();
   pageCanvas.setAttribute('aria-label', 'Página ' + pageNumber + ' de ' + documentForRender.numPages);
-  scrollArea.scrollTop = 0;
-  scrollArea.scrollLeft = 0;
   renderThumbnails();
 }
 
@@ -285,7 +321,7 @@ async function goToPage(pageNumber) {
   currentPage = nextPage;
   updateControls();
   try {
-    await renderCurrentPage();
+    await renderCurrentPage({ resetScroll: true });
   } catch (error) {
     setStatus('Não foi possível renderizar esta página. Tente novamente.', 'is-error');
     console.error(error);
@@ -294,8 +330,8 @@ async function goToPage(pageNumber) {
 
 function changeZoom(delta) {
   fitMode = 'manual';
-  scale = Math.max(.35, Math.min(3, scale + delta));
-  renderCurrentPage().catch((error) => {
+  scale = Math.max(.35, Math.min(4, scale * (1 + delta)));
+  renderCurrentPage({ anchor: captureScrollAnchor() }).catch((error) => {
     setStatus('Falha ao atualizar o zoom.', 'is-error');
     console.error(error);
   });
@@ -303,8 +339,81 @@ function changeZoom(delta) {
 
 function setFit(mode) {
   fitMode = mode;
-  renderCurrentPage().catch((error) => {
+  renderCurrentPage({ anchor: captureScrollAnchor() }).catch((error) => {
     setStatus('Falha ao ajustar a página.', 'is-error');
+    console.error(error);
+  });
+}
+
+function resetZoom() {
+  fitMode = 'manual';
+  scale = 1;
+  renderCurrentPage({ anchor: captureScrollAnchor() }).catch((error) => {
+    setStatus('Falha ao restaurar o zoom padrão.', 'is-error');
+    console.error(error);
+  });
+}
+
+function touchDistance(touches) {
+  return Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+}
+
+function touchCenter(touches) {
+  return {
+    x: (touches[0].clientX + touches[1].clientX) / 2,
+    y: (touches[0].clientY + touches[1].clientY) / 2
+  };
+}
+
+function startPinch(event) {
+  if (event.touches.length < 2 || !pdfDocument) return;
+  event.preventDefault();
+  const center = touchCenter(event.touches);
+  const anchor = captureScrollAnchor(center.x, center.y);
+  if (!anchor) return;
+  pinchGesture = {
+    anchor,
+    center,
+    distance: touchDistance(event.touches),
+    scale,
+    nextScale: scale
+  };
+  pageWrap.style.transformOrigin =
+    (anchor.pageX * pageCanvas.clientWidth) + 'px ' +
+    (anchor.pageY * pageCanvas.clientHeight) + 'px';
+  pageWrap.style.willChange = 'transform';
+}
+
+function movePinch(event) {
+  if (!pinchGesture || event.touches.length < 2) return;
+  event.preventDefault();
+  const center = touchCenter(event.touches);
+  const factor = touchDistance(event.touches) / Math.max(1, pinchGesture.distance);
+  pinchGesture.nextScale = Math.max(.35, Math.min(4, pinchGesture.scale * factor));
+  pinchGesture.currentCenter = center;
+  const previewScale = pinchGesture.nextScale / pinchGesture.scale;
+  pageWrap.style.transform =
+    'translate3d(' + (center.x - pinchGesture.center.x) + 'px, ' +
+    (center.y - pinchGesture.center.y) + 'px, 0) scale(' + previewScale + ')';
+  zoomLabel.textContent = Math.round(pinchGesture.nextScale * 100) + '%';
+}
+
+function finishPinch() {
+  if (!pinchGesture) return;
+  const gesture = pinchGesture;
+  pinchGesture = null;
+  const scrollRect = scrollArea.getBoundingClientRect();
+  const center = gesture.currentCenter || gesture.center;
+  gesture.anchor.screenX = center.x - scrollRect.left - scrollArea.clientLeft;
+  gesture.anchor.screenY = center.y - scrollRect.top - scrollArea.clientTop;
+  fitMode = 'manual';
+  scale = gesture.nextScale;
+  updateControls();
+  renderCurrentPage({ anchor: gesture.anchor }).catch((error) => {
+    pageWrap.style.transform = '';
+    pageWrap.style.transformOrigin = '';
+    pageWrap.style.willChange = '';
+    setStatus('Falha ao atualizar o zoom.', 'is-error');
     console.error(error);
   });
 }
@@ -447,6 +556,11 @@ export async function openReader(file) {
   scale = 1;
   rotation = 0;
   fitMode = 'width';
+  sidebar.hidden = window.matchMedia('(max-width: 620px)').matches;
+  pinchGesture = null;
+  pageWrap.style.transform = '';
+  pageWrap.style.transformOrigin = '';
+  pageWrap.style.willChange = '';
   searchRun += 1;
   thumbnailRun += 1;
   renderRequestId += 1;
@@ -485,7 +599,7 @@ export async function openReader(file) {
     pageTotal.textContent = String(pdfDocument.numPages);
     document.querySelector('#thumbnail-count').textContent = pdfDocument.numPages + ' páginas';
     setStatus(pdfDocument.numPages + (pdfDocument.numPages === 1 ? ' página carregada.' : ' páginas carregadas.'));
-    await renderCurrentPage();
+    await renderCurrentPage({ resetScroll: true });
   } catch (error) {
     if (openId !== openRequestId) return;
     console.error(error);
@@ -521,6 +635,10 @@ export async function closeReader() {
   loadingTask = null;
   pdfDocument = null;
   currentFile = null;
+  pinchGesture = null;
+  pageWrap.style.transform = '';
+  pageWrap.style.transformOrigin = '';
+  pageWrap.style.willChange = '';
   if (task) {
     try { await task.destroy(); } catch {}
   }
@@ -542,12 +660,19 @@ pageInput.addEventListener('keydown', (event) => {
 });
 document.querySelector('#reader-zoom-out').addEventListener('click', () => changeZoom(-.15));
 document.querySelector('#reader-zoom-in').addEventListener('click', () => changeZoom(.15));
+document.querySelector('#reader-zoom-reset').addEventListener('click', resetZoom);
 document.querySelector('#reader-fit-width').addEventListener('click', () => setFit('width'));
 document.querySelector('#reader-fit-page').addEventListener('click', () => setFit('page'));
+scrollArea.addEventListener('touchstart', startPinch, { passive: false });
+scrollArea.addEventListener('touchmove', movePinch, { passive: false });
+scrollArea.addEventListener('touchend', (event) => {
+  if (pinchGesture && event.touches.length < 2) finishPinch();
+}, { passive: false });
+scrollArea.addEventListener('touchcancel', finishPinch, { passive: false });
 document.querySelector('#reader-rotate').addEventListener('click', () => {
   rotation = (rotation + 90) % 360;
   thumbnailsDocument = null;
-  renderCurrentPage().catch((error) => setStatus('Não foi possível girar a página.', 'is-error'));
+  renderCurrentPage({ anchor: captureScrollAnchor() }).catch((error) => setStatus('Não foi possível girar a página.', 'is-error'));
 });
 document.querySelector('#reader-sidebar-toggle').addEventListener('click', () => {
   sidebar.hidden = !sidebar.hidden;
