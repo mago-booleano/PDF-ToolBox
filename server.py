@@ -814,6 +814,21 @@ def home():
     return send_from_directory(ROOT, "index.html")
 
 
+@app.get("/manifest.webmanifest")
+def web_manifest():
+    return send_from_directory(
+        ROOT, "manifest.webmanifest", mimetype="application/manifest+json"
+    )
+
+
+@app.get("/sw.js")
+def service_worker():
+    file_response = send_from_directory(ROOT, "sw.js", mimetype="text/javascript")
+    file_response.headers["Service-Worker-Allowed"] = "/"
+    file_response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    return file_response
+
+
 @app.get("/<path:asset_path>")
 def static_asset(asset_path: str):
     if asset_path.split("/", 1)[0] not in {"assets", "css", "js"}:

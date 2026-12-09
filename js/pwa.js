@@ -10,6 +10,7 @@ let deferredPrompt = null;
 let registration = null;
 let updateWorker = null;
 let reloadForUpdate = false;
+let installedThisSession = false;
 
 function isStandalone() {
   return (
@@ -73,7 +74,7 @@ function showToast(message, options = {}) {
 }
 
 function refreshInstallState() {
-  const installed = isStandalone();
+  const installed = isStandalone() || installedThisSession;
   document.documentElement.classList.toggle('pwa-installed', installed);
   installTriggers.forEach((trigger) => {
     trigger.hidden = installed;
@@ -173,6 +174,7 @@ window.addEventListener('beforeinstallprompt', (event) => {
 
 window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
+  installedThisSession = true;
   refreshInstallState();
   showToast('PDF Toolbox instalado. O ícone já está na tela inicial.');
 });
