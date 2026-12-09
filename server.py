@@ -810,6 +810,7 @@ def handle(number: int, files: list[tuple[str, bytes]], form):
 
 
 @app.get("/")
+@app.get("/index.html")
 def home():
     return send_from_directory(ROOT, "index.html")
 
