@@ -1,0 +1,68 @@
+{
+  "id": "./",
+  "name": "PDF Toolbox — Ferramentas para PDF",
+  "short_name": "PDF Toolbox",
+  "description": "Organize, converta e cuide dos seus PDFs com privacidade. Processamento local no navegador.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#090b0a",
+  "theme_color": "#090b0a",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ferramentas",
+      "short_name": "Ferramentas",
+      "description": "Abrir o catálogo de ferramentas para PDF",
+      "url": "./#ferramentas",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Como funciona",
+      "short_name": "Privacidade",
+      "description": "Entenda o processamento local dos arquivos",
+      "url": "./#como-funciona",
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
