@@ -30,6 +30,24 @@
   .footer-note {
     margin-left: auto;
   }
+
+  .install-banner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .install-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    max-width: none;
+  }
+
+  .install-status {
+    text-align: left;
+    max-width: 360px;
+  }
 }
 
 @media (max-width: 650px) {

@@ -806,6 +806,356 @@ input:focus-visible,
   font-size: 9px;
 }
 
+/* ---------- PWA: instalação, diálogo e avisos ---------- */
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.install-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid rgba(179, 243, 106, .32);
+  border-radius: 99px;
+  background: var(--green-wash);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+
+.install-pill:hover {
+  background: rgba(179, 243, 106, .18);
+  border-color: rgba(179, 243, 106, .55);
+  transform: translateY(-1px);
+}
+
+.install-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #151d10;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.install-pill[hidden],
+.install-cta[hidden] {
+  display: none;
+}
+
+.install-banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 26px;
+  margin-bottom: 46px;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 180% at 0% 0%, rgba(179, 243, 106, .12), transparent 52%),
+    linear-gradient(180deg, #121613, #0d100e);
+  overflow: hidden;
+}
+
+.install-banner::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -90px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(179, 243, 106, .07);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.install-visual {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.install-visual img {
+  display: block;
+  width: 92px;
+  height: 92px;
+  border-radius: 23px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, .5), 0 0 0 1px var(--line);
+}
+
+.install-visual-badge {
+  position: absolute;
+  right: -9px;
+  bottom: -7px;
+  padding: 4px 8px;
+  border: 1px solid #2c3a24;
+  border-radius: 99px;
+  background: var(--green);
+  color: #151d10;
+  font: 700 9px var(--font-display);
+  letter-spacing: .8px;
+}
+
+.install-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.install-copy h2 {
+  margin: 5px 0 6px;
+  font: 600 22px var(--font-display);
+  letter-spacing: -.5px;
+}
+
+.install-copy>p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.install-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  margin: 13px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.install-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #aeb8b0;
+  font-size: 10px;
+}
+
+.install-points li span {
+  color: var(--green);
+  font-size: 11px;
+}
+
+.install-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  max-width: 210px;
+}
+
+.install-cta {
+  padding: 13px 18px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+
+.install-cta span {
+  font-size: 15px;
+  line-height: 10px;
+}
+
+.install-status {
+  color: var(--subtle);
+  font-size: 9px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.pwa-installed .install-banner {
+  display: none;
+}
+
+.install-dialog {
+  width: min(440px, calc(100% - 34px));
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+}
+
+.install-dialog::backdrop {
+  background: rgba(4, 6, 5, .72);
+  backdrop-filter: blur(4px);
+}
+
+.install-dialog-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  margin: 0;
+}
+
+.install-dialog-close button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.install-dialog-close button:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.install-dialog-icon {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.install-dialog-icon img {
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .45);
+}
+
+.install-dialog h2 {
+  margin: 7px 0 8px;
+  font: 600 21px var(--font-display);
+  letter-spacing: -.4px;
+}
+
+.install-dialog-intro {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.install-dialog-steps {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 15px;
+  padding-left: 20px;
+  color: #cdd5cf;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.install-dialog-steps::marker,
+.install-dialog-steps li::marker {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.install-dialog-note {
+  margin: 0 0 20px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--subtle);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.install-dialog .button-primary {
+  padding: 11px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pwa-toasts {
+  position: fixed;
+  z-index: 80;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: min(360px, calc(100vw - 36px));
+  pointer-events: none;
+}
+
+.pwa-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #161b17;
+  color: #dbe2dc;
+  font-size: 11px;
+  line-height: 1.5;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  animation: toast-in .22s ease-out;
+  pointer-events: auto;
+}
+
+.pwa-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .2s, transform .2s;
+}
+
+.pwa-toast>span {
+  flex: 1 1 auto;
+}
+
+.pwa-toast-action {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border: 1px solid rgba(179, 243, 106, .4);
+  border-radius: 7px;
+  background: var(--green-wash);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pwa-toast-close {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pwa-toast-close:hover {
+  color: var(--text);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
 @keyframes rise-in {
   from {
     opacity: 0;
