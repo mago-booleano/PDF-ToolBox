@@ -56,6 +56,7 @@ function renderTools() {
   visibleTools.forEach((tool, index) => {
     const card = document.createElement('article');
     card.className = 'tool-card' + (tool.available ? ' tool-card-ready' : '');
+    card.dataset.toolId = tool.id;
     card.style.animationDelay = Math.min(index * 35, 210) + 'ms';
     card.innerHTML =
       '<div class="tool-card-top"><span class="tool-icon">' + iconMarkup(tool.icon) +
@@ -342,7 +343,7 @@ function openSplitTool() {
     splitPanel.querySelector('.split-run').addEventListener('click', async () => {
       const file = input.files[0];
       if (!file) { status.textContent = 'Selecione um arquivo PDF.'; return; }
-      if (!isPdf(file) || file.size > MAX_FILE_SIZE) { status.textContent = 'Selecione um PDF vÃ¡lido de atÃ© 50 MB.'; return; }
+      if (!isPdf(file) || file.size > MAX_FILE_SIZE) { status.textContent = 'Selecione um PDF válido de até 50 MB.'; return; }
       const button = splitPanel.querySelector('.split-run');
       button.disabled = true; status.textContent = 'Processando PDFâ€¦';
       try {
@@ -425,7 +426,7 @@ function renderSelectedFiles() {
 
 function addMergeFiles(fileList) {
   for (const file of fileList) {
-    if (!isPdf(file) || file.size > MAX_FILE_SIZE) { alert(file.name + ': PDF invÃ¡lido ou acima de 50 MB.'); continue; }
+    if (!isPdf(file) || file.size > MAX_FILE_SIZE) { alert(file.name + ': PDF inválido ou acima de 50 MB.'); continue; }
     if (!mergeFiles.some(item => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)) mergeFiles.push(file);
   }
   renderMergeQueue();
@@ -463,7 +464,7 @@ async function mergeSelected(fileList) {
   return;
   const files = Array.from(fileList).filter((file) => isPdf(file) && file.size <= MAX_FILE_SIZE);
   if (files.length < 2) {
-    alert('Selecione pelo menos dois PDFs vÃ¡lidos, com atÃ© 50 MB cada.');
+    alert('Selecione pelo menos dois PDFs válidos, com até 50 MB cada.');
     return;
   }
   const order = window.prompt('Ordem dos arquivos (use os números separados por vírgula):\n' +
@@ -496,7 +497,7 @@ function addFiles(fileList, shouldOpen = false) {
       return;
     }
     if (file.size > MAX_FILE_SIZE) {
-      errors.push(file.name + ': o limite Ã© 50 MB por arquivo.');
+      errors.push(file.name + ': o limite é 50 MB por arquivo.');
       return;
     }
     const key = file.name + ':' + file.size + ':' + file.lastModified;
@@ -562,6 +563,29 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+function openToolById(toolId) {
+  const tool = tools.find((item) => item.id === toolId);
+  if (!tool || !tool.available) return;
+  const card = grid.querySelector('[data-tool-id="' + tool.id + '"]');
+  const launch = card?.querySelector('.tool-launch:not(:disabled)');
+  if (!launch) return;
+  if (tool.action === 'reader') {
+    // O seletor de arquivos exige um clique real do usuário.
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    launch.focus({ preventScroll: true });
+  } else {
+    launch.click();
+  }
+  document.title = tool.name + ' — PDF Toolbox';
+  const description = document.querySelector('meta[name="description"]');
+  if (description) {
+    description.setAttribute(
+      'content',
+      tool.description + ' Ferramenta gratuita do PDF Toolbox, com processamento local no navegador.'
+    );
+  }
+}
+
 function updateBackToTop() {
   backToTop.classList.toggle('is-visible', window.scrollY > 400);
 }
@@ -575,3 +599,6 @@ updateBackToTop();
 
 renderCategoryFilters();
 renderTools();
+
+const initialToolId = new URLSearchParams(window.location.search).get('tool');
+if (initialToolId) openToolById(initialToolId);

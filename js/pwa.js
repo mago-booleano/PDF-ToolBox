@@ -204,8 +204,12 @@ async function registerServiceWorker() {
   if (!secure) return;
 
   try {
-    registration = await navigator.serviceWorker.register('./sw.js', {
-      scope: './',
+    // Resolve a partir do módulo para funcionar também em subpáginas
+    // (por exemplo, /ferramentas/unir-pdf.html).
+    const swUrl = new URL('../sw.js', import.meta.url);
+    const scope = new URL('../', import.meta.url);
+    registration = await navigator.serviceWorker.register(swUrl.href, {
+      scope: scope.pathname,
       updateViaCache: 'none'
     });
     watchForUpdates();

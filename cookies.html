@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090b0a" />
+    <meta
+      name="description"
+      content="Cookies e consentimento no PDF Toolbox: quais armazenamentos locais existem, como aceitar ou recusar cookies e como a publicidade respeita sua escolha."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="https://mago-booleano.github.io/PDF-ToolBox/cookies.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Toolbox" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Cookies e Consentimento — PDF Toolbox" />
+    <meta property="og:description" content="Saiba quais cookies e armazenamentos locais o PDF Toolbox utiliza e gerencie sua escolha." />
+    <meta property="og:url" content="https://mago-booleano.github.io/PDF-ToolBox/cookies.html" />
+    <meta property="og:image" content="https://mago-booleano.github.io/PDF-ToolBox/assets/icons/icon-512.png" />
+    <title>Cookies e Consentimento — PDF Toolbox</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css?v=1.0.1-2" />
+    <link rel="stylesheet" href="css/responsive.css?v=1.0.1-2" />
+    <script type="module" src="js/pwa.js?v=1.0.1-2"></script>
+    <script type="module" src="js/consent.js?v=1.0.1-2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+    <div class="site-shell page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="PDFToolbox — página inicial">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>PDF<span class="brand-light">Toolbox</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Navegação principal">
+          <a class="nav-link" href="ferramentas/">Ferramentas</a>
+          <a class="nav-link" href="index.html#como-funciona">Como funciona</a>
+        </nav>
+        <div class="topbar-actions">
+          <a class="privacy-pill" href="privacidade.html"><span class="status-dot"></span> Privacidade</a>
+        </div>
+      </header>
+
+      <main class="page-main narrow" id="conteudo">
+        <span class="page-eyebrow">PREFERÊNCIAS</span>
+        <h1>Cookies e Consentimento</h1>
+        <p class="legal-meta">Última atualização: 10 de dezembro de 2026</p>
+
+        <p class="page-lead">
+          O PDF Toolbox usa o mínimo possível de armazenamento no seu dispositivo.
+          O processamento dos PDFs continua local, independentemente da sua escolha
+          de cookies.
+        </p>
+
+        <div class="page-card">
+          <h2 style="margin-top:0">Sua escolha atual</h2>
+          <p id="consent-status">Carregando preferência…</p>
+          <div class="page-actions">
+            <button type="button" class="button button-primary" data-consent-open>
+              Revisar preferências de cookies
+            </button>
+          </div>
+        </div>
+
+        <h2>1. Armazenamento essencial</h2>
+        <p>
+          Usamos o <em>localStorage</em> do navegador para guardar a sua decisão
+          sobre cookies e evitar que o aviso apareça a cada visita. Essa informação
+          fica apenas no seu dispositivo, não é enviada a nós e não identifica você
+          pessoalmente.
+        </p>
+        <ul>
+          <li><strong>Chave:</strong> <code>pdf-toolbox-consent</code></li>
+          <li><strong>Conteúdo:</strong> escolha (aceito/recusado), versão e data</li>
+          <li><strong>Duração:</strong> até você limpar os dados do navegador</li>
+        </ul>
+
+        <h2>2. Cookies de publicidade</h2>
+        <p>
+          O PDF Toolbox pode usar o Google AdSense para exibir anúncios e manter o
+          serviço gratuito. Nesta versão não há identificador de publisher nem
+          script de anúncios configurado. Quando a publicidade for ativada:
+        </p>
+        <ul>
+          <li>os scripts do Google só serão carregados após o consentimento;</li>
+          <li>a recusa será respeitada e o site continuará funcionando normalmente;</li>
+          <li>esta página será atualizada com os cookies e prazos efetivamente usados.</li>
+        </ul>
+
+        <h2>3. Cookies de terceiros no navegador</h2>
+        <p>
+          As bibliotecas (jsDelivr) e as fontes (Google Fonts) são carregadas como
+          recursos do site. Elas podem registrar requisições técnicas no provedor,
+          mas não recebem o conteúdo dos seus PDFs. O GitHub Pages, que hospeda o
+          site, pode manter registros de acesso por segurança.
+        </p>
+
+        <h2>4. Como recusar ou apagar</h2>
+        <p>
+          Use o botão de preferências acima para recusar cookies de publicidade.
+          Você também pode limpar o armazenamento local nas configurações do
+          navegador; nesse caso, o aviso de consentimento aparecerá novamente na
+          próxima visita.
+        </p>
+
+        <h2>5. Mais informações</h2>
+        <p>
+          Consulte a <a href="privacidade.html">Política de Privacidade</a> para
+          entender o tratamento de dados e os <a href="termos.html">Termos de Uso</a>
+          para as condições do serviço.
+        </p>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="index.html" aria-label="PDFToolbox — página inicial">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>PDF<span class="brand-light">Toolbox</span></span>
+        </a>
+        <p>Feito para deixar o trabalho com PDFs mais simples.</p>
+        <span class="footer-note"><span class="status-dot"></span> Processamento local no navegador. Sem envio de arquivos.</span>
+        <nav class="footer-links" aria-label="Informações e privacidade">
+          <a href="ferramentas/">Ferramentas</a>
+          <a href="privacidade.html">Privacidade</a>
+          <a href="termos.html">Termos</a>
+          <a href="cookies.html">Cookies</a>
+          <a href="contato.html">Contato</a>
+          <button type="button" data-consent-open>Preferências de cookies</button>
+        </nav>
+        <span class="copyright">© 2026 PDF Toolbox · v1.0.1</span>
+      </footer>
+    </div>
+
+    <script type="module">
+      const status = document.querySelector('#consent-status');
+      function paint() {
+        const choice = window.pdfToolboxConsent?.get?.();
+        if (!choice) {
+          status.textContent = 'Nenhuma preferência registrada ainda. O aviso aparece na primeira visita.';
+          return;
+        }
+        const label = choice.choice === 'accepted' ? 'aceitos' : 'recusados';
+        const date = choice.date ? new Date(choice.date).toLocaleDateString('pt-BR') : '';
+        status.textContent = 'Cookies de publicidade ' + label + (date ? ' em ' + date : '') + '.';
+      }
+      paint();
+      window.addEventListener('pdf-toolbox-consent', paint);
+    </script>
+  </body>
+</html>
+

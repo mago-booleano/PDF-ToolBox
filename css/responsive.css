@@ -278,6 +278,11 @@
     font-size: 8px;
   }
 
+  .footer-links {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
   .copyright {
     justify-self: end;
     grid-column: 2;
@@ -320,6 +325,10 @@
 
   .footer-note {
     grid-column: 1 / -1;
+  }
+
+  .footer-links {
+    grid-row: 4;
   }
 }
 

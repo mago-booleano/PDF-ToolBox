@@ -29,6 +29,26 @@ Os ícones podem ser regenerados com:
 python scripts/generate_icons.py
 ```
 
+## Páginas institucionais, SEO e consentimento
+
+Além do aplicativo de página única, o site publica páginas estáticas para SEO e transparência:
+
+- `ferramentas/index.html`: catálogo completo com links internos para todas as ferramentas.
+- `ferramentas/<slug>.html`: 18 páginas com conteúdo próprio para as ferramentas principais (unir, dividir, comprimir, converter, proteger, assinar etc.), com título, descrição, FAQ e dados estruturados.
+- `privacidade.html`, `termos.html`, `cookies.html` e `contato.html`: páginas legais e de contato.
+- `404.html`: página de erro do GitHub Pages, com atalhos para as ferramentas.
+- `robots.txt` e `sitemap.xml`: indexação e descoberta de URLs.
+
+As páginas de ferramentas e o sitemap são gerados por:
+
+```bash
+node scripts/generate-tool-pages.mjs
+```
+
+Reexecute o comando depois de alterar `js/catalog.js` ou o conteúdo em `scripts/generate-tool-pages.mjs`. O aplicativo continua aceitando `?tool=<id>` para abrir uma ferramenta diretamente.
+
+`js/consent.js` registra a escolha de cookies em `localStorage` (chave `pdf-toolbox-consent`) e não carrega scripts de terceiros. Quando o Google AdSense for ativado, o script de anúncios deve ser inserido somente após `window.pdfToolboxConsent.get()?.choice === 'accepted'`, usando o ID real do publisher — nenhum identificador é inventado nesta versão.
+
 ## Ferramentas disponíveis
 
 O catálogo mostra 108 cartões: 100 com ação no navegador e oito claramente indisponíveis nesta versão. Inclui leitura e navegação; união, divisão, comparação, organização e extração de páginas; edição visual; conversões de PDF, imagens e arquivos Office; formulários; OCR; metadados e relatórios; SHA-256; QR Code; criação de documentos; e ferramentas textuais heurísticas para palavras-chave, resumos, flashcards e quizzes.

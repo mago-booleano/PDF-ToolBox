@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Conteudo privado ou administrativo nao deve ser indexado.
+Disallow: /PDF-ToolBox/admin/
+Disallow: /PDF-ToolBox/private/
+
+Sitemap: https://mago-booleano.github.io/PDF-ToolBox/sitemap.xml

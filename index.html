@@ -6,14 +6,43 @@
     <meta name="theme-color" content="#090b0a" />
     <meta
       name="description"
-      content="PDF Toolbox: ferramentas para PDF com foco em privacidade e processamento local."
+      content="Ferramentas gratuitas para PDF: unir, dividir, organizar, comprimir, converter, proteger e assinar arquivos. Processamento local no navegador, com privacidade."
     />
     <meta name="application-name" content="PDF Toolbox" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="PDF Toolbox" />
-    <title>PDF Toolbox — Ferramentas para PDF</title>
+    <link rel="canonical" href="https://mago-booleano.github.io/PDF-ToolBox/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Toolbox" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="PDF Toolbox — Ferramentas de PDF gratuitas e privadas" />
+    <meta
+      property="og:description"
+      content="Una, divida, comprima, converta, proteja e assine PDFs direto no navegador. Ferramentas gratuitas com processamento local."
+    />
+    <meta property="og:url" content="https://mago-booleano.github.io/PDF-ToolBox/" />
+    <meta
+      property="og:image"
+      content="https://mago-booleano.github.io/PDF-ToolBox/assets/icons/icon-512.png"
+    />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Ícone do PDF Toolbox" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PDF Toolbox — Ferramentas de PDF gratuitas e privadas" />
+    <meta
+      name="twitter:description"
+      content="Ferramentas para PDF que processam seus arquivos no próprio navegador."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mago-booleano.github.io/PDF-ToolBox/assets/icons/icon-512.png"
+    />
+    <title>PDF Toolbox — Ferramentas de PDF gratuitas e privadas</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
     <link
@@ -33,16 +62,45 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=1.0.1" />
-    <link rel="stylesheet" href="css/responsive.css?v=1.0.1" />
-    <script type="module" src="js/app.js?v=1.0.1"></script>
-    <script type="module" src="js/pwa.js?v=1.0.1"></script>
+    <link rel="stylesheet" href="css/style.css?v=1.0.1-2" />
+    <link rel="stylesheet" href="css/responsive.css?v=1.0.1-2" />
+    <script type="module" src="js/app.js?v=1.0.1-2"></script>
+    <script type="module" src="js/pwa.js?v=1.0.1-2"></script>
+    <script type="module" src="js/consent.js?v=1.0.1-2"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PDF Toolbox",
+        "url": "https://mago-booleano.github.io/PDF-ToolBox/",
+        "description": "Ferramentas gratuitas para unir, dividir, organizar, comprimir, converter, proteger e assinar PDFs no navegador.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requer JavaScript",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "featureList": [
+          "Unir e dividir PDFs",
+          "Organizar e girar páginas",
+          "Comprimir e converter PDFs",
+          "Proteger e desbloquear PDFs com senha",
+          "Assinar visualmente e adicionar marca d'água",
+          "Processamento local no navegador"
+        ]
+      }
+    </script>
   </head>
 
   <body>
+    <a class="skip-link" href="#ferramentas">Ir para as ferramentas</a>
     <div class="site-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="PDF Toolbox, início">
+        <a class="brand" href="#" aria-label="PDFToolbox — página inicial">
           <span class="brand-mark" aria-hidden="true"
             ><span></span><span></span><span></span
           ></span>
@@ -63,7 +121,7 @@
             <span class="install-pill-icon" aria-hidden="true">↓</span>
             <span class="install-pill-label">Instalar app</span>
           </button>
-          <a class="privacy-pill" href="#privacidade"
+          <a class="privacy-pill" href="privacidade.html"
             ><span class="status-dot"></span> Seus arquivos ficam no
             dispositivo</a
           >
@@ -191,7 +249,7 @@
               enviados a um servidor.
             </p>
           </div>
-          <a href="#privacidade" class="text-link"
+          <a href="privacidade.html" class="text-link"
             >Saiba mais <span aria-hidden="true">↗</span></a
           >
         </section>
@@ -484,6 +542,14 @@
           ><span class="status-dot"></span> Processamento local no navegador.
           Sem envio de arquivos.</span
         >
+        <nav class="footer-links" aria-label="Informações e privacidade">
+          <a href="ferramentas/">Ferramentas</a>
+          <a href="privacidade.html">Privacidade</a>
+          <a href="termos.html">Termos</a>
+          <a href="cookies.html">Cookies</a>
+          <a href="contato.html">Contato</a>
+          <button type="button" data-consent-open>Preferências de cookies</button>
+        </nav>
         <span class="copyright">© 2026 PDF Toolbox · v1.0.1</span>
       </footer>
     </div>

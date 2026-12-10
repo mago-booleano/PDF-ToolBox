@@ -2,21 +2,23 @@
  * Estratégia: app shell em cache, navegação network-first com fallback
  * offline e cache em tempo de execução para bibliotecas de CDN/fontes.
  */
-const VERSION = '1.0.1';
-const SHELL_CACHE = `pdf-toolbox-shell-${VERSION}`;
-const RUNTIME_CACHE = `pdf-toolbox-runtime-${VERSION}`;
+const APP_VERSION = '1.0.1';
+const CACHE_VERSION = '1.0.1-2';
+const SHELL_CACHE = `pdf-toolbox-shell-${CACHE_VERSION}`;
+const RUNTIME_CACHE = `pdf-toolbox-runtime-${CACHE_VERSION}`;
 const INDEX_URL = new URL('./index.html', self.location).href;
 
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css?v=1.0.1',
-  './css/responsive.css?v=1.0.1',
-  './js/app.js?v=1.0.1',
+  './css/style.css?v=1.0.1-2',
+  './css/responsive.css?v=1.0.1-2',
+  './js/app.js?v=1.0.1-2',
   './js/catalog.js',
   './js/utils.js',
-  './js/pwa.js?v=1.0.1',
+  './js/pwa.js?v=1.0.1-2',
+  './js/consent.js?v=1.0.1-2',
   './js/tools/local-edit.js',
   './js/tools/document-tools.js',
   './js/tools/server-tools.js',
@@ -85,7 +87,14 @@ async function networkFirst(request) {
   try {
     // no-store evita que o cache HTTP do navegador sirva um index.html antigo.
     const response = await fetch(request, { cache: 'no-store' });
-    if (response && response.ok) cache.put(INDEX_URL, response.clone());
+    if (response && response.ok) {
+      cache.put(request, response.clone());
+      // Só a página inicial pode substituir o fallback offline.
+      const path = new URL(request.url).pathname;
+      if (path.endsWith('/') || path.endsWith('/index.html')) {
+        cache.put(INDEX_URL, response.clone());
+      }
+    }
     return response;
   } catch (error) {
     const cached = (await cache.match(request)) || (await cache.match(INDEX_URL));
