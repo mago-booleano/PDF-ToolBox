@@ -149,8 +149,15 @@
 
   .pwa-toasts {
     right: 12px;
-    bottom: 12px;
+    bottom: 72px;
     width: calc(100vw - 24px);
+  }
+
+  .back-to-top {
+    right: 12px;
+    bottom: 12px;
+    width: 42px;
+    height: 42px;
   }
 
   .hero {

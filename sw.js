@@ -2,7 +2,7 @@
  * Estratégia: app shell em cache, navegação network-first com fallback
  * offline e cache em tempo de execução para bibliotecas de CDN/fontes.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = `pdf-toolbox-shell-${VERSION}`;
 const RUNTIME_CACHE = `pdf-toolbox-runtime-${VERSION}`;
 const INDEX_URL = new URL('./index.html', self.location).href;

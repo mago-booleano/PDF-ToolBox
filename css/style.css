@@ -1080,7 +1080,7 @@ input:focus-visible,
   position: fixed;
   z-index: 80;
   right: 18px;
-  bottom: 18px;
+  bottom: 78px;
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -1141,6 +1141,49 @@ input:focus-visible,
 
 .pwa-toast-close:hover {
   color: var(--text);
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 79;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #161b17;
+  color: var(--green);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
+.back-to-top:hover {
+  background: #1d241f;
+  color: var(--green-strong);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+body.reader-open .back-to-top {
+  display: none;
 }
 
 @keyframes toast-in {

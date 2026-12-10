@@ -23,6 +23,7 @@ let signPanel;
 let protectPanel;
 const utilityPanels = new Map();
 const localToolPanels = new Map();
+const backToTop = document.querySelector('#back-to-top');
 
 function renderCategoryFilters() {
   const counts = new Map();
@@ -560,6 +561,17 @@ document.addEventListener('keydown', (event) => {
     search.blur();
   }
 });
+
+function updateBackToTop() {
+  backToTop.classList.toggle('is-visible', window.scrollY > 400);
+}
+
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+backToTop.addEventListener('click', () => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+});
+updateBackToTop();
 
 renderCategoryFilters();
 renderTools();
