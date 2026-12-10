@@ -13,6 +13,7 @@
   "background_color": "#090b0a",
   "theme_color": "#090b0a",
   "categories": ["productivity", "utilities"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
