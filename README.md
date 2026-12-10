@@ -12,6 +12,23 @@ Site estático de ferramentas para PDFs. O processamento das ferramentas dispon�
 
 O arquivo `index.html` fica na raiz, então não é necessário um processo de build.
 
+## Aplicativo instalável (PWA)
+
+O site é um PWA e pode ser instalado no dispositivo pelo navegador, sem loja de aplicativos. O botão **Instalar app** aparece no topo e no bloco "Leve o PDF Toolbox com você".
+
+- `manifest.webmanifest` define nome, ícones, cores e atalhos do aplicativo.
+- `sw.js` guarda o app shell em cache para abrir offline e atualiza as bibliotecas de CDN em segundo plano.
+- `js/pwa.js` registra o service worker, controla a instalação e avisa sobre novas versões e estado offline.
+- `assets/icons/` contém os ícones PNG (192, 512, maskable e Apple Touch) e a versão SVG.
+
+No Android/Chrome e no computador, o botão usa o convite nativo de instalação. No iPhone/iPad, abre instruções para usar **Compartilhar → Adicionar à Tela de Início**. A instalação e o modo offline exigem HTTPS; em desenvolvimento, `http://localhost` e `http://127.0.0.1` são aceitos.
+
+Os ícones podem ser regenerados com:
+
+```bash
+python scripts/generate_icons.py
+```
+
 ## Ferramentas disponíveis
 
 O catálogo mostra 108 cartões: 100 com ação no navegador e oito claramente indisponíveis nesta versão. Inclui leitura e navegação; união, divisão, comparação, organização e extração de páginas; edição visual; conversões de PDF, imagens e arquivos Office; formulários; OCR; metadados e relatórios; SHA-256; QR Code; criação de documentos; e ferramentas textuais heurísticas para palavras-chave, resumos, flashcards e quizzes.
