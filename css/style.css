@@ -1080,7 +1080,7 @@ input:focus-visible,
   position: fixed;
   z-index: 80;
   right: 18px;
-  bottom: 78px;
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -1147,7 +1147,7 @@ input:focus-visible,
   position: fixed;
   z-index: 79;
   right: 18px;
-  bottom: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   display: inline-flex;
   align-items: center;
   justify-content: center;

@@ -26,7 +26,7 @@ Static, client-side PDF toolbox (pt-BR UI). Deployed to GitHub Pages from `main`
 ## CDN / offline
 
 - Libraries are imported at runtime from jsDelivr with pinned versions (`pdf-lib@1.17.1`, `pdfjs-dist@6.5.438`, `xlsx@0.18.5`). First use of each library needs internet; offline / OCR models download lazily.
-- `sw.js` caches a **hardcoded `APP_SHELL` list**. New JS/CSS/icon files must be added there or they will be missing offline. Bump `VERSION` in `sw.js` to invalidate existing caches after changing cached assets. `sw.js` itself is served network-first.
+- `sw.js` caches a **hardcoded `APP_SHELL` list**. New JS/CSS/icon files must be added there or they will be missing offline. Shell CSS/JS in `index.html` use `?v=N`; when changing them, bump `VERSION` in `sw.js` and update the `?v=N` refs in both `index.html` and `APP_SHELL` together. `sw.js` uses `skipWaiting()` and `pwa.js` auto-reloads on update, so installs pick up new versions on next launch.
 - PWA install/offline needs HTTPS; `localhost` / `127.0.0.1` are accepted. iOS shows Share → Add to Home Screen instructions instead of the native prompt.
 
 ## Conventions

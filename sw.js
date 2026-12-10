@@ -2,7 +2,7 @@
  * Estratégia: app shell em cache, navegação network-first com fallback
  * offline e cache em tempo de execução para bibliotecas de CDN/fontes.
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_CACHE = `pdf-toolbox-shell-${VERSION}`;
 const RUNTIME_CACHE = `pdf-toolbox-runtime-${VERSION}`;
 const INDEX_URL = new URL('./index.html', self.location).href;
@@ -11,12 +11,12 @@ const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css',
-  './css/responsive.css',
-  './js/app.js',
+  './css/style.css?v=3',
+  './css/responsive.css?v=3',
+  './js/app.js?v=3',
   './js/catalog.js',
   './js/utils.js',
-  './js/pwa.js',
+  './js/pwa.js?v=3',
   './js/tools/local-edit.js',
   './js/tools/document-tools.js',
   './js/tools/server-tools.js',
@@ -49,6 +49,8 @@ const CDN_HOSTS = new Set([
 ]);
 
 self.addEventListener('install', (event) => {
+  // Ativa a nova versão imediatamente; o app recarrega uma vez para usá-la.
+  self.skipWaiting();
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
@@ -81,7 +83,8 @@ self.addEventListener('message', (event) => {
 async function networkFirst(request) {
   const cache = await caches.open(SHELL_CACHE);
   try {
-    const response = await fetch(request);
+    // no-store evita que o cache HTTP do navegador sirva um index.html antigo.
+    const response = await fetch(request, { cache: 'no-store' });
     if (response && response.ok) cache.put(INDEX_URL, response.clone());
     return response;
   } catch (error) {
@@ -94,7 +97,7 @@ async function networkFirst(request) {
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(SHELL_CACHE);
   const cached = await cache.match(request);
-  const network = fetch(request)
+  const network = fetch(request, { cache: 'no-store' })
     .then((response) => {
       if (response && response.ok) cache.put(request, response.clone());
       return response;

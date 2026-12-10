@@ -9,8 +9,8 @@ const toastHost = document.querySelector('#pwa-toasts');
 let deferredPrompt = null;
 let registration = null;
 let updateWorker = null;
-let reloadForUpdate = false;
 let installedThisSession = false;
+let hadController = Boolean(navigator.serviceWorker?.controller);
 
 function isStandalone() {
   return (
@@ -191,14 +191,8 @@ function watchForUpdates() {
     if (!updateWorker) return;
     updateWorker.addEventListener('statechange', () => {
       if (updateWorker.state === 'installed' && navigator.serviceWorker.controller) {
-        showToast('Uma nova versão do PDF Toolbox está pronta.', {
-          actionLabel: 'Atualizar',
-          duration: 0,
-          onAction: () => {
-            reloadForUpdate = true;
-            updateWorker.postMessage('SKIP_WAITING');
-          }
-        });
+        // Aplica a atualização sem exigir ação do usuário; o app recarrega sozinho.
+        updateWorker.postMessage('SKIP_WAITING');
       }
     });
   });
@@ -210,8 +204,12 @@ async function registerServiceWorker() {
   if (!secure) return;
 
   try {
-    registration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+    registration = await navigator.serviceWorker.register('./sw.js', {
+      scope: './',
+      updateViaCache: 'none'
+    });
     watchForUpdates();
+    registration.update().catch(() => {});
   } catch (error) {
     console.warn('[PWA] Não foi possível registrar o service worker:', error);
   }
@@ -219,11 +217,20 @@ async function registerServiceWorker() {
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!reloadForUpdate) return;
-    reloadForUpdate = false;
+    // A primeira instalação não deve recarregar; atualizações sim.
+    if (!hadController) {
+      hadController = true;
+      return;
+    }
     window.location.reload();
   });
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && registration) {
+    registration.update().catch(() => {});
+  }
+});
 
 window.addEventListener('online', () => {
   showToast('Conexão restabelecida.');

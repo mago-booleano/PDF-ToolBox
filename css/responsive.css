@@ -149,13 +149,13 @@
 
   .pwa-toasts {
     right: 12px;
-    bottom: 72px;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
     width: calc(100vw - 24px);
   }
 
   .back-to-top {
     right: 12px;
-    bottom: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     width: 42px;
     height: 42px;
   }
