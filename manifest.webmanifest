@@ -3,7 +3,7 @@
   "name": "PDF Toolbox — Ferramentas para PDF",
   "short_name": "PDF Toolbox",
   "description": "Organize, converta e cuide dos seus PDFs com privacidade. Processamento local no navegador.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": "./",

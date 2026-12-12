@@ -6,7 +6,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { tools } from '../js/catalog.js';
 
 const SITE = 'https://mago-booleano.github.io/PDF-ToolBox';
-const VERSION = '1.0.2-1';
+const VERSION = '1.0.3-1';
 const TODAY = '2026-12-10';
 
 const esc = (value) =>

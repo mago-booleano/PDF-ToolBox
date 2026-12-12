@@ -99,16 +99,17 @@ adb install -r android/app-release-signed.apk
 
 Depois:
 
-1. Abra um gerenciador de arquivos, toque em um PDF e escolha **Abrir com →
-   PDF Toolbox**.
-2. Em **Configurações → Aplicativos → Aplicativos padrão → Abrir links**, confira
-   se o PDF Toolbox está disponível para PDFs.
-3. Para validar o TWA sem barra de endereço, a verificação Digital Asset Links
+1. Abra um gerenciador de arquivos, toque em um PDF e escolha **PDF Toolbox**.
+   Se o Android oferecer **Sempre**, selecione essa opção para torná-lo o padrão.
+   O local para alterar essa preferência depois varia conforme a versão do
+   Android e o fabricante; a configuração **Abrir links** controla links da web,
+   não a associação de arquivos PDF.
+2. Para validar o TWA sem barra de endereço, a verificação Digital Asset Links
    precisa estar publicada na **raiz** do domínio (ver abaixo).
-4. Teste PDFs grandes, arquivos renomeados para `.pdf` sem conteúdo PDF e
+3. Teste PDFs grandes, arquivos renomeados para `.pdf` sem conteúdo PDF e
    arquivos corrompidos. O site recusa o que não começa com `%PDF-` e o leitor
    mostra erro para PDFs inválidos.
-5. Teste as ferramentas normais do site e o uso offline do app shell.
+4. Teste as ferramentas normais do site e o uso offline do app shell.
 
 ## Digital Asset Links (pendente de hospedagem)
 

@@ -516,6 +516,48 @@ function downloadOriginal() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+async function copyCurrentPageText() {
+  if (!pdfDocument) return;
+  try {
+    const page = await pdfDocument.getPage(currentPage);
+    const content = await page.getTextContent();
+    const text = content.items
+      .filter((item) => typeof item.str === 'string')
+      .map((item) => item.str + (item.hasEOL ? '\n' : ' '))
+      .join('')
+      .trim();
+
+    if (!text) {
+      setStatus('Esta página não contém texto copiável. PDFs digitalizados podem precisar de OCR.', 'is-muted');
+      return;
+    }
+
+    let copied = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {}
+    }
+    if (!copied) {
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      copied = document.execCommand('copy');
+      field.remove();
+    }
+
+    setStatus(copied ? 'Texto da página copiado.' : 'Não foi possível acessar a área de transferência.', copied ? '' : 'is-error');
+  } catch (error) {
+    console.error(error);
+    setStatus('Não foi possível extrair o texto desta página.', 'is-error');
+  }
+}
+
 function printOriginal() {
   if (!currentFile) return;
   const url = URL.createObjectURL(currentFile);
@@ -714,6 +756,7 @@ searchInput.addEventListener('keydown', (event) => {
 });
 document.querySelector('#reader-search-prev').addEventListener('click', () => moveSearchHit(-1));
 document.querySelector('#reader-search-next').addEventListener('click', () => moveSearchHit(1));
+document.querySelector('#reader-copy-page').addEventListener('click', copyCurrentPageText);
 document.querySelector('#reader-download').addEventListener('click', downloadOriginal);
 document.querySelector('#reader-print').addEventListener('click', printOriginal);
 document.querySelector('#reader-theme').addEventListener('click', (event) => {

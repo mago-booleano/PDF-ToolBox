@@ -2,8 +2,8 @@
  * Estratégia: app shell em cache, navegação network-first com fallback
  * offline e cache em tempo de execução para bibliotecas de CDN/fontes.
  */
-const APP_VERSION = '1.0.2';
-const CACHE_VERSION = '1.0.2-1';
+const APP_VERSION = '1.0.3';
+const CACHE_VERSION = '1.0.3-1';
 const SHELL_CACHE = `pdf-toolbox-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `pdf-toolbox-runtime-${CACHE_VERSION}`;
 const INDEX_URL = new URL('./index.html', self.location).href;
@@ -12,14 +12,14 @@ const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css?v=1.0.2-1',
-  './css/responsive.css?v=1.0.2-1',
-  './js/app.js?v=1.0.2-1',
+  './css/style.css?v=1.0.3-1',
+  './css/responsive.css?v=1.0.3-1',
+  './js/app.js?v=1.0.3-1',
   './js/catalog.js',
   './js/utils.js',
   './js/file-handler.js',
-  './js/pwa.js?v=1.0.2-1',
-  './js/consent.js?v=1.0.2-1',
+  './js/pwa.js?v=1.0.3-1',
+  './js/consent.js?v=1.0.3-1',
   './js/tools/local-edit.js',
   './js/tools/document-tools.js',
   './js/tools/server-tools.js',
