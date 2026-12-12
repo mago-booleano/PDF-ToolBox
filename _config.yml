@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) ignora diretórios iniciados por ponto. Esta entrada
+# publica /.well-known/assetlinks.json quando o site é servido na raiz do domínio
+# (repositório de usuário/organização ou domínio personalizado).
+include:
+  - .well-known

@@ -26,7 +26,7 @@ Static, client-side PDF toolbox (pt-BR UI). Deployed to GitHub Pages from `main`
 ## CDN / offline
 
 - Libraries are imported at runtime from jsDelivr with pinned versions (`pdf-lib@1.17.1`, `pdfjs-dist@6.5.438`, `xlsx@0.18.5`). First use of each library needs internet; offline / OCR models download lazily.
-- `sw.js` caches a **hardcoded `APP_SHELL` list**. New JS/CSS/icon files must be added there or they will be missing offline. `APP_VERSION` / `CACHE_VERSION` in `sw.js` control the app/cache version (currently `1.0.1` / `1.0.1-2`, also shown in the footer and manifest). Shell CSS/JS in `index.html` use `?v=1.0.1-2`; when changing them, bump the cache version and update the `?v=` refs in `index.html`, `sw.js`, `manifest.webmanifest` and the institutional/tool pages together. `sw.js` uses `skipWaiting()` and `pwa.js` auto-reloads on update, so installs pick up new versions on next launch.
+- `sw.js` caches a **hardcoded `APP_SHELL` list**. New JS/CSS/icon files must be added there or they will be missing offline. `APP_VERSION` / `CACHE_VERSION` in `sw.js` control the app/cache version (currently `1.0.2` / `1.0.2-1`, also shown in the footer and manifest). Shell CSS/JS in `index.html` use `?v=1.0.2-1`; when changing them, bump the cache version and update the `?v=` refs in `index.html`, `sw.js`, `manifest.webmanifest` and the institutional/tool pages together. `sw.js` uses `skipWaiting()` and `pwa.js` auto-reloads on update, so installs pick up new versions on next launch.
 - PWA install/offline needs HTTPS; `localhost` / `127.0.0.1` are accepted. iOS shows Share → Add to Home Screen instructions instead of the native prompt.
 
 ## Conventions

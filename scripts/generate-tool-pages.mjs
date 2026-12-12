@@ -6,7 +6,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { tools } from '../js/catalog.js';
 
 const SITE = 'https://mago-booleano.github.io/PDF-ToolBox';
-const VERSION = '1.0.1-2';
+const VERSION = '1.0.2-1';
 const TODAY = '2026-12-10';
 
 const esc = (value) =>
@@ -673,7 +673,7 @@ function footer() {
           <a href="../contato.html">Contato</a>
           <button type="button" data-consent-open>Preferências de cookies</button>
         </nav>
-        <span class="copyright">© 2026 PDF Toolbox · v1.0.1</span>
+        <span class="copyright">© 2026 PDF Toolbox · v1.0.2</span>
       </footer>
     </div>
   </body>

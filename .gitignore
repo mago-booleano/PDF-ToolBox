@@ -6,3 +6,15 @@ __pycache__/
 tmp/
 temp/
 output/
+
+# Android / Bubblewrap
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/*.apk
+android/*.aab
+android/app-release-*
+android/android-keystore
+android/keystore-credentials.txt

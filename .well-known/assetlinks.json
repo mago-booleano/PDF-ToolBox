@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.magobooleano.pdftoolbox",
+      "sha256_cert_fingerprints": [
+        "85:15:28:CB:7D:DC:C3:CA:42:5F:A8:EF:7E:59:B6:06:19:F3:13:6E:A8:DB:F5:95:8D:79:A9:8A:26:51:05:A8"
+      ]
+    }
+  }
+]

@@ -1,5 +1,6 @@
 import { tools, categories, iconMarkup } from './catalog.js';
 import { MAX_FILE_SIZE, isPdf, formatBytes } from './utils.js';
+import { initializeFileHandler } from './file-handler.js';
 const grid = document.querySelector('#tools-grid');
 const search = document.querySelector('#tool-search');
 const categoryFilters = document.querySelector('#category-filters');
@@ -374,16 +375,20 @@ function setCategory(category) {
   renderTools();
 }
 
+function showFileFeedback(message) {
+  const item = document.createElement('p');
+  item.className = 'feedback-message';
+  item.textContent = message;
+  fileFeedback.append(item);
+}
+
 async function openPdf(file) {
   try {
     const reader = await import('./tools/reader/reader.js');
     await reader.openReader(file);
   } catch (error) {
     console.error('O leitor PDF não pôde ser carregado:', error);
-    const message = document.createElement('p');
-    message.className = 'feedback-message';
-    message.textContent = 'Não foi possível carregar o leitor. Verifique a conexão e tente novamente.';
-    fileFeedback.append(message);
+    showFileFeedback('Não foi possível carregar o leitor. Verifique a conexão e tente novamente.');
   }
 }
 
@@ -505,12 +510,7 @@ function addFiles(fileList, shouldOpen = false) {
     accepted.push(file);
   });
   renderSelectedFiles();
-  if (errors.length) {
-    const message = document.createElement('p');
-    message.className = 'feedback-message';
-    message.textContent = errors.join(' ');
-    fileFeedback.append(message);
-  }
+  if (errors.length) showFileFeedback(errors.join(' '));
   fileInput.value = '';
   if (shouldOpen && accepted.length) openPdf(accepted[0]);
 }
@@ -602,3 +602,11 @@ renderTools();
 
 const initialToolId = new URLSearchParams(window.location.search).get('tool');
 if (initialToolId) openToolById(initialToolId);
+
+// Arquivos enviados pelo Android (TWA) ou pelo PWA instalado entram pelo
+// Launch Queue e seguem para o mesmo leitor usado pelo seletor de arquivos.
+initializeFileHandler({
+  openPdf,
+  addFiles: (files) => addFiles(files, false),
+  report: showFileFeedback
+});

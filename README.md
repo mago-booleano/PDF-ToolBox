@@ -16,9 +16,10 @@ O arquivo `index.html` fica na raiz, então não é necessário um processo de b
 
 O site é um PWA e pode ser instalado no dispositivo pelo navegador, sem loja de aplicativos. O botão **Instalar app** aparece no topo e no bloco "Leve o PDF Toolbox com você".
 
-- `manifest.webmanifest` define nome, ícones, cores e atalhos do aplicativo.
+- `manifest.webmanifest` define nome, ícones, cores, atalhos e o manipulador de arquivos PDF (`file_handlers`).
 - `sw.js` guarda o app shell em cache para abrir offline e atualiza as bibliotecas de CDN em segundo plano.
 - `js/pwa.js` registra o service worker, controla a instalação e avisa sobre novas versões e estado offline.
+- `js/file-handler.js` recebe PDFs enviados pelo Android/PWA, valida MIME, tamanho e assinatura `%PDF-`, e encaminha para o leitor existente.
 - `assets/icons/` contém os ícones PNG (192, 512, maskable e Apple Touch) e a versão SVG.
 
 No Android/Chrome e no computador, o botão usa o convite nativo de instalação. No iPhone/iPad, abre instruções para usar **Compartilhar → Adicionar à Tela de Início**. A instalação e o modo offline exigem HTTPS; em desenvolvimento, `http://localhost` e `http://127.0.0.1` são aceitos.
@@ -28,6 +29,21 @@ Os ícones podem ser regenerados com:
 ```bash
 python scripts/generate_icons.py
 ```
+
+## Aplicativo Android (TWA) e abertura de PDFs
+
+A pasta `android/` contém um projeto Bubblewrap 1.28.1 que empacota o site em
+uma Trusted Web Activity. O aplicativo se registra como manipulador de
+`application/pdf` (`ACTION_VIEW` com URI `content://`) e encaminha o documento
+para o mesmo leitor da versão web, sem uma segunda implementação.
+
+- Configuração e comandos de compilação: `android/README.md`.
+- Geração do projeto: `cd android && npx @bubblewrap/cli update --skipVersionUpgrade`.
+- Verificação de domínio: `.well-known/assetlinks.json` (gerado por
+  `node scripts/generate_assetlinks.mjs` a partir do fingerprint real).
+- Limitação: o GitHub Pages em subpasta não publica `/.well-known/` na raiz do
+  domínio; a verificação Digital Asset Links exige domínio personalizado ou um
+  repositório de usuário na raiz. Detalhes em `android/README.md`.
 
 ## Páginas institucionais, SEO e consentimento
 

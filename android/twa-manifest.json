@@ -1,0 +1,48 @@
+{
+  "packageId": "io.github.magobooleano.pdftoolbox",
+  "host": "mago-booleano.github.io",
+  "name": "PDF Toolbox",
+  "launcherName": "PDF Toolbox",
+  "display": "standalone",
+  "themeColor": "#090b0a",
+  "themeColorDark": "#090b0a",
+  "navigationColor": "#090b0a",
+  "navigationColorDark": "#090b0a",
+  "navigationDividerColor": "#00000000",
+  "navigationDividerColorDark": "#00000000",
+  "backgroundColor": "#090b0a",
+  "enableNotifications": false,
+  "enableSiteSettingsShortcut": false,
+  "startUrl": "/PDF-ToolBox/",
+  "iconUrl": "https://mago-booleano.github.io/PDF-ToolBox/assets/icons/icon-512.png",
+  "maskableIconUrl": "https://mago-booleano.github.io/PDF-ToolBox/assets/icons/icon-maskable-512.png",
+  "appVersion": "1.0.2",
+  "appVersionCode": 1,
+  "fingerprints": [
+    {
+      "name": "Chave local do PDF Toolbox",
+      "value": "85:15:28:CB:7D:DC:C3:CA:42:5F:A8:EF:7E:59:B6:06:19:F3:13:6E:A8:DB:F5:95:8D:79:A9:8A:26:51:05:A8"
+    }
+  ],
+  "signingKey": {
+    "path": "./android-keystore",
+    "alias": "pdftoolbox"
+  },
+  "splashScreenFadeOutDuration": 300,
+  "fallbackType": "customtabs",
+  "features": {},
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://mago-booleano.github.io/PDF-ToolBox/manifest.webmanifest",
+  "fullScopeUrl": "https://mago-booleano.github.io/PDF-ToolBox/",
+  "minSdkVersion": 24,
+  "orientation": "any",
+  "launchHandlerClientMode": "navigate-existing",
+  "fileHandlers": [
+    {
+      "actionUrl": "https://mago-booleano.github.io/PDF-ToolBox/",
+      "mimeTypes": [
+        "application/pdf"
+      ]
+    }
+  ]
+}
